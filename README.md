@@ -1,8 +1,8 @@
-# PopSauce Bot
+# Bot Pop Sauce — Userscript PopSauce (jklm.fun)
 
-Userscript pour [PopSauce](https://jklm.fun) qui répond tout seul aux questions, en texte comme en image.
+Bot Pop Sauce open-source sous forme de userscript Tampermonkey pour le jeu **PopSauce** sur [jklm.fun](https://jklm.fun). Il répond automatiquement aux questions texte et image, s'appuie sur une base locale (SHA-1 pour les images, énoncé pour le texte) et peut interroger une IA (Gemini par défaut, Claude en option), sans serveur Node.
 
-Inspiré de [CocoHfl/popsauce-bot](https://github.com/CocoHfl/popsauce-bot), qui n'est plus à jour. Cette version tourne entièrement dans le navigateur, sans serveur Node.
+Inspiré de [CocoHfl/popsauce-bot](https://github.com/CocoHfl/popsauce-bot), qui n'est plus à jour.
 
 > **Avertissement :** projet à but éducatif. Un bot peut enfreindre les conditions d'utilisation de jklm.fun. Utilise-le dans un salon privé, avec des joueurs prévenus.
 
@@ -88,3 +88,11 @@ En haut du script, dans `CONFIG` :
 | `endChallenge(result)` | Fin de question : `result.source` contient la bonne réponse |
 | `setPlayerState` | Détection d'une bonne réponse |
 | `emit('submitGuess', texte)` | Envoi d'une réponse |
+
+## FAQ
+
+### Comment fonctionne ce bot Pop Sauce sur jklm.fun ?
+Il s'injecte via Tampermonkey, écoute `startChallenge` sur le socket, vérifie d'abord la base locale puis interroge Gemini ou Claude si besoin, et envoie la réponse via `submitGuess`.
+
+### Peut-on utiliser le bot Pop Sauce sans clé API ?
+Oui : en mode base locale uniquement (`utiliserAPI: false` ou sans clé enregistrée), il répond aux questions déjà mémorisées et continue d'apprendre en mode spectateur.
